@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>PDF Converter v2.3</title>
+<title>PDF Converter v2.4</title>
 <script>window.__PDF_WORKER_URL__ = URL.createObjectURL(new Blob([document.getElementById('pdf-worker-src').textContent], {type: 'text/javascript'}));</script>
 <script>
 !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
@@ -263,10 +263,10 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
 <body>
 <div class="wrap">
   <section class="hero">
-    <p class="app-line">PDF Converter <span class="ver">v2.3</span></p>
+    <p class="app-line">PDF Converter <span class="ver">v2.4</span></p>
     <div class="engine-status" id="engineStatus" role="status"><span class="engine-dot checking" aria-hidden="true"></span><span class="engine-text">Mengecek Mesin Stirling di laptop ini (localhost:8080)…</span><button type="button" class="engine-recheck" id="engineRecheck">Cek lagi</button></div>
     <h1>Urus PDF lu, <em>tanpa upload</em> ke mana-mana.</h1>
-    <p>Dashboard 31 tool berkategori ala Stirling — tinggal cari tool-nya di kotak pencarian di bawah. Gabung, pisah, putar, susun ulang, pangkas &amp; resize halaman, tambah halaman kosong, konversi Office (Word/Excel ke PDF, PDF ke Word &amp; PDF ke Teks), ekstrak gambar &amp; tabel, kompres PDF &amp; gambar (bisa batch), hapus background &amp; bikin pas foto, perjelas gambar, nomor halaman, watermark &amp; tanda tangan, ratakan formulir, pisah PDF massal per nama/NIM, OCR scan ke teks, sensor data pribadi, Excel samaran, gabung berkas per NIM, plus rangkum &amp; terjemahan dasar — semua diproses langsung di browser perangkat lu, kecuali <strong>Mode Mesin Stirling</strong>: kalau Stirling-PDF terdeteksi jalan di laptop ini (localhost:8080), konversi Office memakai LibreOffice asli di laptop itu sendiri. Tab ditutup, file hilang dari memori. Selesai.</p>
+    <p>Dashboard 31 tool berkategori ala Stirling — tinggal cari tool-nya di kotak pencarian di bawah. Gabung, pisah, putar, susun ulang, pangkas &amp; resize halaman, tambah halaman kosong, konversi Office (Word/Excel ke PDF, PDF ke Word &amp; PDF ke Teks), ekstrak gambar &amp; tabel, kompres PDF &amp; gambar (bisa batch), hapus background &amp; bikin pas foto, perjelas gambar, nomor halaman, watermark &amp; tanda tangan, ratakan formulir, pisah PDF massal per nama/NIM, OCR scan ke teks, sensor data pribadi, Excel samaran, gabung berkas per NIM, plus rangkum &amp; terjemahan dasar — semua diproses langsung di browser perangkat lu, kecuali <strong>Mode Mesin Stirling</strong>: kalau Stirling-PDF terdeteksi jalan di laptop ini (localhost:8080), konversi Office memakai LibreOffice asli, dan PDF ke Gambar, Gambar ke PDF, serta Kompres PDF dikerjakan mesin Stirling di laptop itu sendiri. Tab ditutup, file hilang dari memori. Selesai.</p>
     <div class="badges">
       <span class="badge"><b>✓</b> 100% di browser</span>
       <span class="badge"><b>✓</b> Tanpa akun</span>
@@ -314,9 +314,17 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
       <span class="credit-label">Dibuat oleh</span>
       <span class="credit-brand">Yoms<span>.</span>corp</span>
     </div>
-    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.3</button>
+    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.4</button>
     <div class="changelog" id="changelog" hidden>
       <h3>Catatan Pembaruan</h3>
+      <div class="cl-entry">
+        <p class="cl-head"><b>v2.4</b> — 28 November 2026</p>
+        <ul>
+          <li><strong>Mesin Stirling diperluas:</strong> <strong>PDF ke Gambar</strong>, <strong>Gambar ke PDF</strong>, dan <strong>Kompres PDF</strong> kini juga memakai mesin di laptop ini bila aktif (kompres mesin menjaga teks tetap bisa diseleksi, tidak dijadikan gambar). Mode target-size pada Kompres tetap memakai mesin browser. Bila mesin tidak terdeteksi, semua tool otomatis memakai mesin browser seperti biasa.</li>
+          <li><strong>PDF ke Gambar lewat mesin:</strong> format mengikuti pilihan lu (PNG/JPG), kualitas render dipetakan ke 150/200/300 DPI di mesin, dan hasil per halaman dibungkus ZIP seperti versi browser. <strong>Gambar ke PDF lewat mesin:</strong> semua gambar dikirim sekali jalan dalam satu paket dan digabung oleh mesin jadi satu PDF. Bila panggilan mesin gagal, seluruh batch dialihkan otomatis ke pipeline browser dengan pesan yang jelas.</li>
+          <li><strong>Kompres PDF lewat mesin:</strong> berlaku buat mode Ringan, diproses per file. Bila hasil mesin ternyata lebih besar dari file asal, file asli dipertahankan sebagai unduhan utama dan hasil mesin tetap ditawarkan di daftar hasil dengan label yang jelas — nggak ada hasil yang dipaksakan.</li>
+        </ul>
+      </div>
       <div class="cl-entry">
         <p class="cl-head"><b>v2.3</b> — 28 November 2026</p>
         <ul>
@@ -473,9 +481,17 @@ var ENGINE_NOTE_OFFICE="Dikonversi memakai Stirling-PDF + LibreOffice yang berja
 var ENGINE_DESC_OFFICE="Mesin Stirling AKTIF: file Office ini dikonversi memakai Stirling-PDF + LibreOffice yang berjalan di laptop ini (localhost:8080) — hasilnya setia layout seperti membuka dokumen aslinya. Diterima: Word, Excel, PowerPoint, dan format OpenDocument (.docx, .doc, .xlsx, .xls, .pptx, .ppt, .odt, .ods, .odp, .rtf).";
 var ENGINE_NOTE_WORD="Dikonversi memakai Stirling-PDF yang berjalan di laptop ini (localhost:8080) — PDF diubah jadi Word memakai mesin Stirling di laptop ini sendiri, tidak ke internet.";
 var ENGINE_DESC_WORD="Mesin Stirling AKTIF: PDF ini diubah jadi Word (.docx) memakai Stirling-PDF yang berjalan di laptop ini (localhost:8080). File hanya dikirim ke server di laptop ini sendiri, tidak ke internet.";
+/* Perluasan v2.4: PDF ke Gambar, Gambar ke PDF, Kompres PDF. */
+var ENGINE_NOTE_PDF2IMG="Dikerjakan memakai Stirling-PDF yang berjalan di laptop ini (localhost:8080) — file hanya dikirim ke server di laptop ini sendiri, tidak ke internet. Bila mesin mati atau gagal di tengah jalan, tool ini otomatis memakai renderer browser seperti biasa.";
+var ENGINE_DESC_PDF2IMG="Mesin Stirling AKTIF: halaman PDF dijadikan gambar memakai Stirling-PDF di laptop ini (localhost:8080) — format mengikuti pilihan lu (PNG/JPG) dan kualitas render dipetakan ke 150/200/300 DPI di mesin. File hanya dikirim ke server di laptop ini sendiri, tidak ke internet.";
+var ENGINE_NOTE_IMG2PDF="Digabung memakai Stirling-PDF yang berjalan di laptop ini (localhost:8080) — semua gambar dikirim sekali jalan ke server di laptop ini sendiri, tidak ke internet. Pilihan ukuran halaman & margin versi browser nggak dipakai di jalur mesin. Bila mesin mati atau gagal, tool ini otomatis memakai pipeline browser seperti biasa.";
+var ENGINE_DESC_IMG2PDF="Mesin Stirling AKTIF: semua gambar pilihan lu dikirim sekali jalan ke Stirling-PDF di laptop ini (localhost:8080) dan digabung jadi satu PDF oleh mesin. File hanya dikirim ke server di laptop ini sendiri, tidak ke internet.";
+var ENGINE_NOTE_COMPRESS="Mesin Stirling AKTIF buat mode Ringan: kompres dikerjakan Stirling-PDF di laptop ini (localhost:8080) dan lapisan teks TETAP utuh — bisa diseleksi, dicopy, dicari — karena halaman nggak dijadikan gambar. Mode Target Ukuran Maksimum tetap memakai mesin browser (mesin nggak punya parameter target ukuran), dan di mode itu halaman memang dijadikan gambar. Bila hasil mesin lebih besar dari file asal, file asli dipertahankan sebagai unduhan utama dan hasil mesin tetap ditawarkan dengan label jelas.";
+var ENGINE_DESC_COMPRESS="Mesin Stirling AKTIF: mode Ringan dikerjakan Stirling-PDF di laptop ini (localhost:8080) per file — kompres sambil lapisan teks tetap utuh dan bisa diseleksi. Mode Target Ukuran Maksimum tetap memakai mesin browser karena mesin nggak punya parameter target ukuran. File hanya dikirim ke server di laptop ini sendiri, tidak ke internet.";
+var ENGINE_TOOLS=["office2pdf","pdf2word","pdf2img","img2pdf","compress"];
 var BROWSER_META={};
 TOOLS.forEach(function(t){
-  if(t.id==="office2pdf" || t.id==="pdf2word") BROWSER_META[t.id]={accept:t.accept, hint:t.hint, note:t.note, desc:t.desc};
+  if(ENGINE_TOOLS.indexOf(t.id)>=0) BROWSER_META[t.id]={accept:t.accept, hint:t.hint, note:t.note, desc:t.desc};
 });
 var engineCache={active:false, checkedAt:0, version:""};
 var engineCheckPromise=null;
@@ -497,7 +513,7 @@ function renderEngineBadge(mode){
     txt.textContent="Mengecek Mesin Stirling di laptop ini (localhost:8080)…";
   } else if(mode==="active"){
     dot.className="engine-dot active";
-    txt.textContent="Mesin Stirling aktif di laptop ini — konversi Office memakai LibreOffice, hasil setia layout"+(engineCache.version ? " (Stirling "+engineCache.version+")" : "");
+    txt.textContent="Mesin Stirling aktif di laptop ini — Office, PDF ke Gambar, Gambar ke PDF & Kompres PDF memakai mesin di laptop ini"+(engineCache.version ? " (Stirling "+engineCache.version+")" : "");
   } else {
     dot.className="engine-dot";
     txt.textContent="Mesin: Browser — Stirling tidak terdeteksi di laptop ini";
@@ -506,7 +522,7 @@ function renderEngineBadge(mode){
 function refreshCurrentToolMeta(){
   var t=null;
   TOOLS.forEach(function(x){ if(x.id===state.tool) t=x; });
-  if(!t || (t.id!=="office2pdf" && t.id!=="pdf2word")) return;
+  if(!t || ENGINE_TOOLS.indexOf(t.id)<0) return;
   var dEl=document.getElementById("toolDesc"); if(dEl) dEl.textContent=t.desc;
   var hEl=document.getElementById("dropHint"); if(hEl) hEl.textContent=t.hint;
   var fEl=document.getElementById("fileInput"); if(fEl) fEl.accept=t.accept;
@@ -531,6 +547,9 @@ function applyEngineState(){
     if(engineCache.active){
       if(t.id==="office2pdf"){ t.accept=ENGINE_OFFICE_ACCEPT; t.hint="1 file Office / OpenDocument — Word, Excel, PowerPoint, LibreOffice"; t.note=ENGINE_NOTE_OFFICE; t.desc=ENGINE_DESC_OFFICE; }
       if(t.id==="pdf2word"){ t.note=ENGINE_NOTE_WORD; t.desc=ENGINE_DESC_WORD; }
+      if(t.id==="pdf2img"){ t.note=ENGINE_NOTE_PDF2IMG; t.desc=ENGINE_DESC_PDF2IMG; }
+      if(t.id==="img2pdf"){ t.note=ENGINE_NOTE_IMG2PDF; t.desc=ENGINE_DESC_IMG2PDF; }
+      if(t.id==="compress"){ t.note=ENGINE_NOTE_COMPRESS; t.desc=ENGINE_DESC_COMPRESS; }
     } else {
       t.accept=orig.accept; t.hint=orig.hint; t.note=orig.note; t.desc=orig.desc;
     }
@@ -567,8 +586,13 @@ function checkEngine(force){
    ±180 detik. Mengembalikan blob hasil; error bila HTTP gagal atau
    hasilnya kosong. */
 function stirlingPost(f, path, extra){
+  return stirlingPostMulti([f], path, extra);
+}
+/* POST banyak file dalam SATU FormData (beberapa part "fileInput").
+   FormData polos, tanpa header kustom, timeout ±180 detik. */
+function stirlingPostMulti(files, path, extra){
   var fd=new FormData();
-  fd.append("fileInput", f.file, f.name);
+  files.forEach(function(f){ fd.append("fileInput", f.file, f.name); });
   if(extra) Object.keys(extra).forEach(function(k){ fd.append(k, extra[k]); });
   return fetchWithTimeout(ENGINE_BASE+path, {method:"POST", body:fd}, 180000).then(function(res){
     if(!res.ok) throw new Error("Mesin Stirling membalas HTTP "+res.status);
@@ -645,7 +669,7 @@ function selectTool(id){
   if(t.note) $("toolNote").textContent=t.note;
   renderFiles(); renderOpts(); clearStatus(); clearResult(); pagesEl.innerHTML="";
   $("processBtn").disabled=true;
-  if(id==="office2pdf"||id==="pdf2word") checkEngine(true);
+  if(ENGINE_TOOLS.indexOf(id)>=0) checkEngine(true);
   $("panel").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
@@ -2431,7 +2455,13 @@ function renderPdfBatchGallery(targetKB){
         else { tg.className="target-warn"; tg.textContent="⚠️ Target "+fmtSize(targetKB*1024)+" nggak tercapai — ini hasil terkecil yang bisa didapat."; }
         card.appendChild(tg);
       }
+      if(it.engineNote){
+        var en=document.createElement("div"); en.className="psize"; en.textContent=it.engineNote; card.appendChild(en);
+      }
       var a=document.createElement("a"); a.className="dl-one"; a.href=it.url; a.download=it.name; a.textContent="⬇️ Unduh PDF ini"; card.appendChild(a);
+      if(it.altUrl){
+        var a2=document.createElement("a"); a2.className="dl-one"; a2.href=it.altUrl; a2.download=it.altName||it.name; a2.textContent=it.altLabel||"⬇️ Unduh hasil mesin"; a2.style.marginLeft="6px"; card.appendChild(a2);
+      }
     }
     pagesEl.appendChild(card);
   });
@@ -3159,6 +3189,180 @@ function pdf2wordDispatch(){
     });
   });
 }
+/* ---------- Perluasan Mesin Stirling v2.4 ----------
+   Tiga dispatcher dengan pola yang sama seperti v2.3: mesin aktif →
+   jalur Stirling; gagal/timeout → pipeline browser yang sudah ada
+   buat file/batch itu, dengan pesan jelas; mesin tidak aktif →
+   langsung pipeline browser. */
+/* Hasil /convert/pdf/img: umumnya ZIP berisi gambar per halaman.
+   Dibuka pakai JSZip, gambar diurutkan dari nama file di dalam ZIP,
+   lalu ditawarkan persis seperti UX versi browser: 1 halaman = satu
+   file gambar; banyak halaman = ZIP berisi file per halaman. Bila
+   respons bukan ZIP (satu gambar tunggal), diperlakukan sebagai
+   hasil 1 halaman. */
+function pdf2imgEngineResult(blob, format){
+  return blob.slice(0,4).arrayBuffer().then(function(ab){
+    var u=new Uint8Array(ab);
+    var isZip = u.length>=2 && u[0]===0x50 && u[1]===0x4B;
+    if(!isZip){
+      var mime = format==="png" ? "image/png" : "image/jpeg";
+      var single = (blob.type && blob.type.indexOf("image/")===0) ? blob : new Blob([blob],{type:mime});
+      return [blobUrl(single, baseName(state.files[0].name)+"."+format)];
+    }
+    return JSZip.loadAsync(blob).then(function(zip){
+      var names=[];
+      zip.forEach(function(path, entry){ if(!entry.dir) names.push(path); });
+      names.sort();
+      if(!names.length) throw new Error("ZIP dari Mesin Stirling kosong.");
+      var mime2 = format==="png" ? "image/png" : "image/jpeg";
+      var chain=Promise.resolve(), imgs=[];
+      names.forEach(function(nm){
+        chain=chain.then(function(){
+          return zip.file(nm).async("blob").then(function(b){
+            var ext=(nm.split(".").pop()||format).toLowerCase();
+            if(["png","jpg","jpeg","webp"].indexOf(ext)<0) ext=format;
+            if(ext==="jpeg") ext="jpg";
+            imgs.push({blob:(b.type && b.type.indexOf("image/")===0) ? b : new Blob([b],{type:mime2}), ext:ext});
+          });
+        });
+      });
+      return chain.then(function(){
+        if(imgs.length===1) return [blobUrl(imgs[0].blob, baseName(state.files[0].name)+"."+imgs[0].ext)];
+        var out=new JSZip();
+        imgs.forEach(function(im, i){ out.file(baseName(state.files[0].name)+"-hal-"+(i+1)+"."+im.ext, im.blob); });
+        return out.generateAsync({type:"blob"}).then(function(zb){
+          return [blobUrl(zb, baseName(state.files[0].name)+"-gambar.zip")];
+        });
+      });
+    });
+  });
+}
+function pdf2imgDispatch(){
+  var f=state.files[0];
+  if(!f) return Promise.reject(new Error("Pilih dulu file PDF-nya."));
+  return checkEngine(false).then(function(active){
+    if(!active) return processors.pdf2imgBrowser().then(function(items){
+      setStatus("Selesai! File hasil udah siap diunduh di bawah.","ok");
+      return items;
+    });
+    var format = val("o_format")==="png" ? "png" : "jpg";
+    var scale=parseFloat(val("o_scale"))||2;
+    var dpi = scale>=3 ? 300 : scale>=2 ? 200 : 150;
+    setStatus("Mesin Stirling aktif — mengirim PDF ke Stirling-PDF di laptop ini (localhost:8080) buat dijadikan gambar "+dpi+" DPI…","");
+    progress(0.35);
+    return stirlingPost(f, "/api/v1/convert/pdf/img", {imageFormat:format, singleOrMultiple:"multiple", dpi:String(dpi), colorType:"rgb"}).then(function(blob){
+      return pdf2imgEngineResult(blob, format);
+    }).then(function(items){
+      setStatus("Selesai! Halaman PDF dijadikan gambar memakai Mesin Stirling (Stirling-PDF di laptop ini, "+dpi+" DPI) — unduh hasilnya di bawah.","ok");
+      return items;
+    }).catch(function(e){
+      setStatus("Mesin Stirling gagal buat file ini — mengalihkan otomatis ke mesin browser…","warn");
+      return processors.pdf2imgBrowser().then(function(items){
+        setStatus("Selesai — tapi file ini diproses pakai MESIN BROWSER: Mesin Stirling gagal/timeout di tengah jalan ("+(e&&e.message?e.message:e)+"), jadi halamannya dirender browser. Buat hasil mesin Stirling, pastikan Stirling-PDF jalan di laptop ini lalu proses lagi.","ok");
+        return items;
+      });
+    });
+  });
+}
+function img2pdfDispatch(){
+  if(!state.files.length) return Promise.reject(new Error("Pilih dulu gambarnya."));
+  return checkEngine(false).then(function(active){
+    if(!active) return processors.img2pdfBrowser().then(function(items){
+      setStatus("Selesai! File hasil udah siap diunduh di bawah.","ok");
+      return items;
+    });
+    setStatus("Mesin Stirling aktif — mengirim "+state.files.length+" gambar ke Stirling-PDF di laptop ini (localhost:8080) buat digabung jadi satu PDF…","");
+    progress(0.35);
+    return stirlingPostMulti(state.files, "/api/v1/convert/img/pdf", null).then(function(blob){
+      setStatus("Selesai! Gambar digabung jadi PDF memakai Mesin Stirling (Stirling-PDF di laptop ini) — unduh PDF-nya di bawah. Catatan: pilihan ukuran halaman & margin versi browser nggak dipakai di jalur mesin.","ok");
+      return [blobUrl(blob, "gambar-jadi-pdf.pdf")];
+    }).catch(function(e){
+      setStatus("Mesin Stirling gagal — mengalihkan otomatis ke mesin browser…","warn");
+      return processors.img2pdfBrowser().then(function(items){
+        setStatus("Selesai — tapi batch ini diproses pakai MESIN BROWSER: Mesin Stirling gagal/timeout di tengah jalan ("+(e&&e.message?e.message:e)+"), jadi PDF-nya disusun pakai mesin browser. Buat hasil mesin Stirling, pastikan Stirling-PDF jalan di laptop ini lalu proses lagi.","ok");
+        return items;
+      });
+    });
+  });
+}
+/* Kompres Ringan versi browser buat satu file — dipakai sebagai
+   fallback per file bila panggilan mesin gagal di tengah batch. */
+function compressRinganBrowserFile(f){
+  return loadPdf(f).then(function(doc){
+    try{
+      doc.setTitle(""); doc.setAuthor(""); doc.setSubject(""); doc.setKeywords([]);
+      doc.setCreator(""); doc.setProducer("");
+    }catch(e){}
+    return doc.save({useObjectStreams:true, addDefaultPage:false});
+  });
+}
+/* Kompres lewat mesin: per file ke /misc/compress-pdf. Kejujuran
+   hasil: bila hasil mesin LEBIH BESAR dari file asal, file asli
+   jadi unduhan utama (default) dan hasil mesin tetap ditawarkan
+   sebagai unduhan kedua berlabel jelas — nggak dipaksakan. */
+function compressEngine(){
+  state.pdfBatch=[]; pagesEl.innerHTML="";
+  var engineOk=0, keptOrig=0, fellBack=0;
+  var chain=Promise.resolve();
+  state.files.forEach(function(f, fi){
+    chain=chain.then(function(){
+      setStatus("Mesin Stirling aktif — mengompres file "+(fi+1)+" dari "+state.files.length+": "+f.name+"…","");
+      progress(fi/state.files.length);
+      return stirlingPost(f, "/api/v1/misc/compress-pdf", null).then(function(blob){
+        if(blob.size < f.size){
+          engineOk++;
+          state.pdfBatch.push({name:baseName(f.name)+"-kompres.pdf", blob:blob, url:URL.createObjectURL(blob), orig:f.size, hit:null, dpi:0});
+        } else {
+          keptOrig++;
+          state.pdfBatch.push({name:f.name, blob:f.file, url:URL.createObjectURL(f.file), orig:f.size, hit:null, dpi:0,
+            engineNote:"Hasil mesin ("+fmtSize(blob.size)+") lebih besar dari file asal — file asli dipertahankan sebagai unduhan utama.",
+            altUrl:URL.createObjectURL(blob), altName:baseName(f.name)+"-kompres-mesin.pdf", altLabel:"⬇️ Unduh hasil mesin ("+fmtSize(blob.size)+")"});
+        }
+      }).catch(function(){
+        fellBack++;
+        return compressRinganBrowserFile(f).then(function(bytes){
+          var blob=new Blob([bytes],{type:"application/pdf"});
+          state.pdfBatch.push({name:baseName(f.name)+"-kompres.pdf", blob:blob, url:URL.createObjectURL(blob), orig:f.size, hit:null, dpi:0, engineNote:"Mesin Stirling gagal buat file ini — diproses pakai mesin browser (mode Ringan)."});
+        }).catch(function(e2){
+          state.pdfBatch.push({name:f.name, orig:f.size, error:(e2 && e2.message ? e2.message : String(e2))});
+        });
+      });
+    });
+  });
+  return chain.then(function(){
+    var okItems=state.pdfBatch.filter(function(it){ return !it.error; });
+    if(!okItems.length) throw new Error("Semua file gagal diproses"+(state.pdfBatch[0] && state.pdfBatch[0].error ? ": "+state.pdfBatch[0].error : "."));
+    renderPdfBatchGallery(0);
+    var tb=0, ta=0;
+    okItems.forEach(function(it){ tb+=it.orig; ta+=it.blob.size; });
+    var pct = tb ? Math.round((1-ta/tb)*100) : 0;
+    var msg="Selesai! "+okItems.length+" dari "+state.pdfBatch.length+" PDF berhasil diproses — total "+fmtSize(tb)+" → "+fmtSize(ta)+(pct>0 ? " (hemat "+pct+"%)" : "")+". Kompres dikerjakan Mesin Stirling di laptop ini — lapisan teks tetap utuh dan bisa diseleksi.";
+    if(keptOrig) msg+=" "+keptOrig+" file dipertahankan aslinya karena hasil mesin lebih besar; hasil mesinnya tetap bisa diunduh dari daftar hasil dengan label jelas.";
+    if(fellBack) msg+=" "+fellBack+" file dialihkan ke mesin browser (mode Ringan) karena Mesin Stirling gagal di tengah jalan.";
+    msg+= okItems.length>1 ? " Unduh satu-satu dari daftar hasil, atau sekaligus lewat tombol ZIP di bawah." : " Unduh lewat tombol di bawah atau dari daftar hasil di atas.";
+    setStatus(msg,"ok");
+    if(okItems.length===1){
+      var one=okItems[0];
+      return [{url:one.url, name:one.name, size:one.blob.size}];
+    }
+    var zip=new JSZip();
+    okItems.forEach(function(it){ zip.file(it.name, it.blob); });
+    return zip.generateAsync({type:"blob"}).then(function(zb){
+      return [blobUrl(zb, "pdf-kompres-batch.zip")];
+    });
+  });
+}
+/* Penyalur Kompres PDF: mode target-size SELALU mesin browser
+   (mesin nggak punya parameter target ukuran); mode Ringan lewat
+   mesin bila aktif, selain itu pipeline browser seperti biasa. */
+function compressDispatch(){
+  var cmode=val("o_cmode")||"ringan";
+  if(cmode==="target") return processors.compressBrowser();
+  return checkEngine(false).then(function(active){
+    if(!active) return processors.compressBrowser();
+    return compressEngine();
+  });
+}
 var processors = {
   office2pdf: function(){ return office2pdfDispatch(); },
   pdf2word: function(){ return pdf2wordDispatch(); },
@@ -3644,7 +3848,8 @@ var processors = {
       return [blobUrl(new Blob([bytes],{type:"application/pdf"}), baseName(state.files[0].name)+"-putar.pdf")];
     });
   },
-  img2pdf: function(){
+  img2pdf: function(){ return img2pdfDispatch(); },
+  img2pdfBrowser: function(){
     return PDFLib.PDFDocument.create().then(function(doc){
       var mode=val("o_pageSize"), margin=parseInt(val("o_margin"),10)||0;
       var chain=Promise.resolve();
@@ -3675,7 +3880,8 @@ var processors = {
       return [blobUrl(new Blob([bytes],{type:"application/pdf"}), "gambar-jadi-pdf.pdf")];
     });
   },
-  pdf2img: function(){
+  pdf2img: function(){ return pdf2imgDispatch(); },
+  pdf2imgBrowser: function(){
     return readBuf(state.files[0]).then(function(buf){
       return pdfjsLib.getDocument({data:buf}).promise;
     }).then(function(pdf){
@@ -3849,7 +4055,8 @@ var processors = {
       return [blobUrl(new Blob([bytes],{type:"application/pdf"}), baseName(state.files[0].name)+"-metadata.pdf")];
     });
   },
-  compress: function(){
+  compress: function(){ return compressDispatch(); },
+  compressBrowser: function(){
     var cmode=val("o_cmode")||"ringan";
     var targetKB=parseInt(val("o_pdfTargetKB"),10);
     if(cmode==="target" && (!targetKB || targetKB<1)) return Promise.reject(new Error("Isi dulu ukuran maksimumnya dalam KB — misalnya 500."));
@@ -4166,7 +4373,7 @@ $("processBtn").addEventListener("click",function(){
   processors[state.tool]().then(function(items){
     progress(1);
     setTimeout(function(){progress(null);},400);
-    if(state.tool!=="compress" && state.tool!=="extract" && state.tool!=="imgcompress" && state.tool!=="bgremove" && state.tool!=="enhance" && state.tool!=="sign" && state.tool!=="summarize" && state.tool!=="translate" && state.tool!=="splitname" && state.tool!=="ocr" && state.tool!=="redact" && state.tool!=="xlfix" && state.tool!=="pdftable" && state.tool!=="mergegroup" && state.tool!=="resizepage" && state.tool!=="office2pdf" && state.tool!=="pdf2word" && state.tool!=="pdf2text" && state.tool!=="pagesel" && state.tool!=="blankpage" && state.tool!=="crop" && state.tool!=="flatten") setStatus("Selesai! File hasil udah siap diunduh di bawah.","ok");
+    if(state.tool!=="compress" && state.tool!=="extract" && state.tool!=="imgcompress" && state.tool!=="bgremove" && state.tool!=="enhance" && state.tool!=="sign" && state.tool!=="summarize" && state.tool!=="translate" && state.tool!=="splitname" && state.tool!=="ocr" && state.tool!=="redact" && state.tool!=="xlfix" && state.tool!=="pdftable" && state.tool!=="mergegroup" && state.tool!=="resizepage" && state.tool!=="office2pdf" && state.tool!=="pdf2word" && state.tool!=="pdf2text" && state.tool!=="pagesel" && state.tool!=="blankpage" && state.tool!=="crop" && state.tool!=="flatten" && state.tool!=="pdf2img" && state.tool!=="img2pdf") setStatus("Selesai! File hasil udah siap diunduh di bawah.","ok");
     else progress(null);
     showResult(items);
   }).catch(function(e){
