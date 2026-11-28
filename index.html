@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>PDF Converter v2.1</title>
+<title>PDF Converter v2.2</title>
 <script>
 !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -166,6 +166,8 @@ input[type="range"]{width:100%;min-height:32px}
 .status.err{background:var(--red-soft);color:var(--red-dark)}
 @media(prefers-color-scheme:dark){.status.err{color:#ff9d99}}
 .status.ok{background:var(--green-bg);color:var(--green)}
+.status.warn{background:#fdf0d5;color:#7c4a03;border:1.5px solid #e8a33d;font-weight:600}
+@media(prefers-color-scheme:dark){.status.warn{background:#3a2c10;color:#ffd97a;border-color:#a97b1f}}
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px;display:none}
 .progress.show{display:block}
 .progress i{display:block;height:100%;background:var(--red);width:0%;transition:width .25s}
@@ -253,7 +255,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
 <body>
 <div class="wrap">
   <section class="hero">
-    <p class="app-line">PDF Converter <span class="ver">v2.1</span></p>
+    <p class="app-line">PDF Converter <span class="ver">v2.2</span></p>
     <h1>Urus PDF lu, <em>tanpa upload</em> ke mana-mana.</h1>
     <p>Dashboard 31 tool berkategori ala Stirling — tinggal cari tool-nya di kotak pencarian di bawah. Gabung, pisah, putar, susun ulang, pangkas &amp; resize halaman, tambah halaman kosong, konversi Office (Word/Excel ke PDF, PDF ke Word &amp; PDF ke Teks), ekstrak gambar &amp; tabel, kompres PDF &amp; gambar (bisa batch), hapus background &amp; bikin pas foto, perjelas gambar, nomor halaman, watermark &amp; tanda tangan, ratakan formulir, pisah PDF massal per nama/NIM, OCR scan ke teks, sensor data pribadi, Excel samaran, gabung berkas per NIM, plus rangkum &amp; terjemahan dasar — semua diproses langsung di browser perangkat lu. Tab ditutup, file hilang dari memori. Selesai.</p>
     <div class="badges">
@@ -303,9 +305,16 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
       <span class="credit-label">Dibuat oleh</span>
       <span class="credit-brand">Yoms<span>.</span>corp</span>
     </div>
-    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.1</button>
+    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.2</button>
     <div class="changelog" id="changelog" hidden>
       <h3>Catatan Pembaruan</h3>
+      <div class="cl-entry">
+        <p class="cl-head"><b>v2.2</b> — 28 November 2026</p>
+        <ul>
+          <li><strong>Mode visual Office ke PDF sekarang berfungsi juga di tampilan dalam aplikasi Muse:</strong> library penangkap halamannya diganti dari html2canvas ke <strong>modern-screenshot</strong>, yang menangkap tampilan dokumen lewat SVG (foreignObject) dan <strong>tidak lagi memakai iframe tersembunyi</strong> — jadi error "Blocked a frame … origin null" hilang, dan kop surat, logo, tabel, serta layout dokumen ikut ter-render persis seperti tampilannya, termasuk saat dibuka dari dalam aplikasi Muse maupun dari file offline. Di v2.1 tampilan seperti itu diam-diam jatuh ke mode teks, sehingga surat resmi hasilnya jadi teks datar tanpa layout — itu yang sekarang diperbaiki.</li>
+          <li><strong>Mode teks sekarang cuma cadangan terakhir, dengan peringatan jelas:</strong> urutannya mode visual modern-screenshot → mode visual html2canvas → mode teks. Mode teks hanya dipakai kalau kedua mode visual gagal total, dan kalau itu terjadi ada <strong>peringatan besar di atas tombol unduh</strong> bahwa hasilnya teks polos yang disederhanakan — tanpa layout dan tanpa gambar — supaya nggak ada lagi hasil mengejutkan yang baru ketahuan sesudah file dibuka.</li>
+        </ul>
+      </div>
       <div class="cl-entry">
         <p class="cl-head"><b>v2.1</b> — 28 November 2026</p>
         <ul>
@@ -418,7 +427,7 @@ var TOOLS = [
  {id:"pdftable", icon:"🧾", name:"Ekstrak Tabel PDF", sub:"Tabel PDF → Excel/CSV", accept:".pdf", multi:false, desc:"Tarik tabel dari PDF digital jadi data yang bisa diolah: lapisan teks PDF dibaca beserta posisinya, item teks dikelompokkan jadi baris menurut koordinatnya, kolom dideteksi dari kelompok posisi horizontalnya, lalu disusun jadi satu grid gabungan semua halaman. Hasilnya tampil sebagai pratinjau dan bisa diunduh sebagai CSV atau XLSX asli (memakai penulis XLSX yang sama dengan tool Excel Samaran — angka panjang aman sebagai teks).", hint:"1 file PDF digital (ada lapisan teks)", note:"📌 Jujur aja: tool ini cuma buat PDF digital berlapisan teks dengan kolom yang rapi. PDF hasil scan nggak punya lapisan teks — jalankan dulu lewat tool OCR. Layout yang rumit (sel gabungan, kolom bertumpuk) hasilnya nggak akan sempurna; tetap cek pratinjaunya."},
  {id:"mergegroup", icon:"🗃️", name:"Gabung Berkas per NIM", sub:"Kelompokkan dari nama file", accept:".pdf,.jpg,.jpeg,.png,.webp", multi:true, desc:"Kebalikan dari Pisah per Nama/NIM: berkas pendaftaran yang berserakan per jenis (KTP, KK, ijazah sebagai file terpisah) dikelompokkan otomatis berdasarkan kunci di nama file-nya — mode defaultnya rangkaian angka pertama (≥5 digit, biasanya NIM), mode alternatifnya teks sebelum _ atau - pertama — lalu tiap kelompok digabung jadi satu PDF bernama KUNCI_gabungan.pdf. File gambar (JPG/PNG/WebP) otomatis diubah jadi halaman PDF. Semua hasil dibungkus satu ZIP.", hint:"PDF / JPG / PNG / WebP • bisa banyak file", note:"💡 Cek pratinjau pengelompokannya dulu sebelum memproses: file yang nama filenya nggak mengandung kunci akan ditandai dan dilewati, bukan nekat digabung ke kelompok yang salah. Urutan file di dalam kelompok mengikuti urutan nama file."},
  {id:"resizepage", icon:"📐", name:"Resize Halaman PDF", sub:"Ubah ukuran kertas F4/A4/Legal", accept:".pdf", multi:false, desc:"Ubah ukuran kertas semua halaman PDF: ke A4, F4/Folio, Legal, Letter, A5, atau ukuran kustom dalam mm. Mode Pas menyesuaikan isi secara proporsional dan menaruhnya di tengah (sisa ruang jadi margin); mode Regangkan memenuhi halaman penuh. Ukuran halaman sebelum → sesudah ditampilkan dalam mm.", hint:"1 file PDF", note:"📐 Beda sama kompres: ini mengubah ukuran kertasnya, bukan ukuran file-nya. Isi halaman ditempel sebagai halaman tertanam yang diskalakan (embedPage) — lapisan teks & vektor TETAP utuh dan bisa diseleksi, bukan dirender jadi gambar."},
- {id:"office2pdf", icon:"📄", name:"Office ke PDF", sub:"Word / Excel jadi PDF", accept:".docx,.xlsx", multi:false, desc:"Ubah dokumen Word (.docx) atau Excel (.xlsx) jadi PDF langsung di browser: dokumennya dirender ulang lalu disusun jadi halaman PDF. Paling pas buat dokumen sederhana — surat, laporan teks, tabel biasa.", hint:"1 file .docx atau .xlsx", note:"⚠️ Jujur aja: hasil tool ini cocok buat dokumen sederhana — teks di PDF hasil menyatu dengan gambar halaman (nggak bisa diseleksi), dan dokumen rumit (kop surat dengan logo melayang, tabel bersarang, text box) hasilnya bisa meleset. Buat yang rumit — dan buat PowerPoint — pakai Stirling-PDF di laptop lu: mesin LibreOffice-nya jauh lebih setia ke layout asli. Tool ini mengunduh library renderer-nya sekali dari internet saat pertama kali dipakai; sesudah itu tersimpan di cache browser. Kalau dibuka dari tampilan yang memblokir render gambar halaman (misalnya pratinjau di dalam aplikasi Muse atau file offline), tool ini otomatis beralih ke mode teks: PDF disusun dari teks & tabel dokumennya saja — tanpa gambar, layout disederhanakan — supaya tetap jalan."},
+ {id:"office2pdf", icon:"📄", name:"Office ke PDF", sub:"Word / Excel jadi PDF", accept:".docx,.xlsx", multi:false, desc:"Ubah dokumen Word (.docx) atau Excel (.xlsx) jadi PDF langsung di browser: dokumennya dirender ulang lalu disusun jadi halaman PDF. Paling pas buat dokumen sederhana — surat, laporan teks, tabel biasa.", hint:"1 file .docx atau .xlsx", note:"⚠️ Jujur aja: hasil tool ini adalah gambar halaman hasil render browser — teks di PDF hasil menyatu dengan gambar halaman (nggak bisa diseleksi). Mode visualnya sekarang juga jalan di tampilan dalam aplikasi Muse dan di file offline, karena penangkap halamannya memakai modern-screenshot (berbasis SVG, tanpa iframe tersembunyi) — jadi kop surat, logo, tabel, dan layout dokumen ikut seperti tampilan aslinya. Mode teks cuma cadangan terakhir kalau mode visual gagal total: hasilnya teks & tabel polos tanpa layout dan tanpa gambar, dan lu dikasih peringatan besar di atas tombol unduh sebelum mengunduhnya. Buat dokumen rumit (text box melayang, tabel bersarang) hasil render browser tetap bisa meleset — dan buat PowerPoint — pakai Stirling-PDF di laptop lu: mesin LibreOffice-nya jauh lebih setia ke layout asli. Tool ini mengunduh library renderer-nya sekali dari internet saat pertama kali dipakai; sesudah itu tersimpan di cache browser."},
  {id:"pdf2word", icon:"📝", name:"PDF ke Word", sub:"PDF jadi .docx bisa diedit", accept:".pdf", multi:false, desc:"Tarik teks beserta posisinya dari PDF, lalu susun ulang jadi dokumen Word (.docx) asli yang bisa diedit: teks dikelompokkan jadi baris dari posisi vertikalnya, paragraf dipisah dari jarak antarbaris, dan tiap halaman PDF jadi halaman baru di Word (ada page break di antaranya).", hint:"1 file PDF", note:"📌 Yang dipulihkan di sini isinya — teks dalam urutan baca — bukan layout persisnya: kolom, tabel, dan posisi persis titik nggak ikut. PDF hasil scan nggak punya lapisan teks, jadi jalankan dulu lewat tool OCR — Scan ke Teks."},
  {id:"pdf2text", icon:"🔡", name:"PDF ke Teks", sub:"Ekstrak teks jadi .txt", accept:".pdf", multi:false, desc:"Ambil seluruh lapisan teks dari PDF dan susun jadi file teks (.txt) dengan penanda halaman yang jelas (--- Halaman 2 ---, dst.). Hasilnya tampil di kotak yang bisa diedit dulu sebelum diunduh atau disalin.", hint:"1 file PDF"},
  {id:"pagesel", icon:"🎯", name:"Hapus & Ekstrak Halaman", sub:"Pilih halaman: simpan / buang", accept:".pdf", multi:false, desc:"Pilih halaman pakai rentang — misalnya 1-3, 5, 8-10 — lalu tentukan modenya: simpan hanya halaman itu jadi PDF baru, atau hapus halaman itu dan simpan sisanya. Jumlah halaman PDF ditampilkan begitu file dipilih.", hint:"1 file PDF"},
@@ -757,7 +766,7 @@ function renderOpts(){
         + '<p class="note" id="o_rsInfo" style="margin-top:0">Pilih file PDF dulu — ukuran halaman aslinya akan tampil di sini.</p>';
       break;
     case "office2pdf":
-      h = '<p style="margin:0;font-size:14px;color:var(--muted)">Nggak ada setelan — pilih file .docx / .xlsx-nya, lalu tekan tombol Proses. Dokumennya dirender di browser lalu disusun jadi PDF. Library renderer-nya diunduh sekali pas pertama kali tool ini dipakai (butuh internet sekali itu aja; sesudah itu tersimpan di cache browser).</p>';
+      h = '<p style="margin:0;font-size:14px;color:var(--muted)">Nggak ada setelan — pilih file .docx / .xlsx-nya, lalu tekan tombol Proses. Dokumennya dirender visual di browser lalu disusun jadi PDF — mode visual ini jalan juga di tampilan dalam aplikasi Muse. Library renderer-nya diunduh sekali pas pertama kali tool ini dipakai (butuh internet sekali itu aja; sesudah itu tersimpan di cache browser).</p>';
       break;
     case "pdf2word":
       h = '<p style="margin:0;font-size:14px;color:var(--muted)">Nggak ada setelan — tekan tombol Proses dan teks PDF disusun ulang jadi file Word (.docx) yang bisa diedit, dengan page break antar halaman. Hasil terbaik buat PDF berisi teks asli (bukan scan).</p>';
@@ -2520,8 +2529,68 @@ function buildDocxBlob(pagesParas){
   zip.file("word/document.xml", docXml);
   return zip.generateAsync({type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
 }
-/* Tiap section hasil render docx-preview = satu halaman dokumen: jepret pakai
-   html2canvas lalu tempel jadi satu halaman PDF berukuran sama persis. */
+/* ---------- Penangkap halaman visual Office ke PDF ----------
+   Urutan tangkap (v2.2):
+   1) modern-screenshot — menangkap DOM lewat SVG <foreignObject> lalu
+      menggambarnya ke canvas. TIDAK memakai iframe tersembunyi, jadi
+      tidak kena blokir "Blocked a frame with origin null" di tampilan
+      tersandbox (pratinjau di dalam aplikasi Muse, file offline).
+      API terverifikasi dari build UMD resminya (modern-screenshot
+      v4.7.0): global window.modernScreenshot, dan
+      domToCanvas(node, {scale, backgroundColor}) mengembalikan
+      Promise<HTMLCanvasElement>; scale adalah rasio piksel
+      (DPI = 96 × scale). Gambar (termasuk logo kop surat ber-URL blob:
+      dari docx-preview) dan font disematkan library ini sendiri
+      sebagai data URL sebelum digambar.
+   2) html2canvas — cadangan visual lama; jalan di tab browser biasa,
+      tapi memakai iframe sehingga gagal di tampilan tersandbox.
+   Kalau keduanya gagal, error-nya ditandai visualFailed=true supaya
+   pemanggil jatuh ke mode teks darurat (cadangan terakhir). */
+var MODERN_SCREENSHOT_SRC="https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js";
+function waitForImages(root){
+  var imgs=root ? Array.prototype.slice.call(root.querySelectorAll("img")) : [];
+  var waits=imgs.map(function(img){
+    if(img.complete && img.naturalWidth>0) return Promise.resolve();
+    return new Promise(function(res){
+      var done=false;
+      function fin(){ if(!done){ done=true; res(); } }
+      img.addEventListener("load", fin);
+      img.addEventListener("error", fin);
+      if(img.decode){ img.decode().then(fin).catch(function(){}); }
+      setTimeout(fin, 8000);
+    });
+  });
+  if(document.fonts && document.fonts.ready) waits.push(Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 3000); })]));
+  return Promise.all(waits);
+}
+function captureWithModernScreenshot(el){
+  if(!window.modernScreenshot || typeof window.modernScreenshot.domToCanvas!=="function") return Promise.reject(new Error("modern-screenshot nggak tersedia."));
+  return waitForImages(el).then(function(){
+    return window.modernScreenshot.domToCanvas(el, {scale:2, backgroundColor:"#ffffff"});
+  }).then(function(canvas){
+    if(!canvas || !canvas.width || !canvas.height) throw new Error("modern-screenshot menghasilkan canvas kosong.");
+    return canvas;
+  });
+}
+function captureWithHtml2Canvas(el){
+  if(!window.html2canvas) return Promise.reject(new Error("html2canvas nggak tersedia."));
+  return window.html2canvas(el, {scale:2, useCORS:true, logging:false, backgroundColor:"#ffffff"}).then(function(canvas){
+    if(!canvas || !canvas.width || !canvas.height) throw new Error("html2canvas menghasilkan canvas kosong.");
+    return canvas;
+  });
+}
+function captureVisual(el){
+  return captureWithModernScreenshot(el).catch(function(eModern){
+    return captureWithHtml2Canvas(el).catch(function(eH2c){
+      var err=new Error("Mode visual gagal di kedua penangkap halaman. modern-screenshot: "+(eModern && eModern.message ? eModern.message : eModern)+" • html2canvas: "+(eH2c && eH2c.message ? eH2c.message : eH2c));
+      err.visualFailed=true;
+      throw err;
+    });
+  });
+}
+/* Tiap section hasil render docx-preview = satu halaman dokumen: jepret
+   pakai captureVisual (modern-screenshot → html2canvas) lalu tempel jadi
+   satu halaman PDF berukuran sama persis. */
 function sectionsToPdf(sections){
   var jsPDF=window.jspdf.jsPDF;
   var doc=null;
@@ -2530,7 +2599,7 @@ function sectionsToPdf(sections){
     chain=chain.then(function(){
       progress((i+1)/sections.length);
       setStatus("Menyusun halaman "+(i+1)+" dari "+sections.length+"…","");
-      return window.html2canvas(sec, {scale:2, useCORS:true, logging:false, backgroundColor:"#ffffff"}).then(function(canvas){
+      return captureVisual(sec).then(function(canvas){
         if(!canvas.width || !canvas.height) return;
         var wmm=canvas.width/2*25.4/96, hmm=canvas.height/2*25.4/96;
         var orient = wmm>hmm ? "landscape" : "portrait";
@@ -2555,7 +2624,7 @@ function blocksToPdf(blocks){
   blocks.forEach(function(div, bi){
     chain=chain.then(function(){
       setStatus("Menyusun sheet "+(bi+1)+" dari "+blocks.length+"…","");
-      return window.html2canvas(div, {scale:2, useCORS:true, logging:false, backgroundColor:"#ffffff"}).then(function(canvas){
+      return captureVisual(div).then(function(canvas){
         if(!canvas.width || !canvas.height) return;
         var pageHpx=Math.floor(canvas.width*297/210);
         var y=0;
@@ -2578,15 +2647,15 @@ function blocksToPdf(blocks){
   });
 }
 
-/* ---------- Mode teks Office ke PDF (cadangan anti-sandbox) ----------
-   html2canvas memotret hasil render lewat iframe tersembunyi. Di tampilan
-   yang disandbox browser (origin "null" — misalnya pratinjau di dalam
-   aplikasi Muse atau file offline), akses ke iframe itu diblokir dan
-   prosesnya mati dengan error "Blocked a frame ... cross-origin frame".
-   Mode teks ini menyusun PDF langsung dari isi dokumen memakai jsPDF —
-   tanpa iframe dan tanpa canvas — jadi tetap jalan di tampilan apa pun.
-   Konsekuensinya: yang disusun teks & tabel dasarnya saja; gambar di dalam
-   dokumen dan layout persisnya nggak ikut. */
+/* ---------- Mode teks Office ke PDF (CADANGAN TERAKHIR) ----------
+   Sejak v2.2 mode visual utama adalah modern-screenshot (tanpa iframe),
+   jadi mode teks ini bukan lagi jalan pintas buat tampilan tersandbox.
+   Mode teks hanya dipakai kalau KEDUA penangkap visual gagal total.
+   Ia menyusun PDF langsung dari isi dokumen memakai jsPDF — tanpa
+   canvas sama sekali. Konsekuensinya keras: yang disusun cuma teks &
+   tabel dasarnya; gambar di dalam dokumen, kop surat, dan layout
+   persisnya nggak ikut. Karena itu hasil mode teks WAJIB disertai
+   peringatan mencolok di atas tombol unduh (lihat officeTextFallback). */
 function isFrameBlockedError(e){
   var m=(e && e.message) ? String(e.message) : String(e||"");
   return /cross-origin|Blocked a frame|named property/i.test(m);
@@ -2773,10 +2842,13 @@ function officeTextPdfXlsx(buf){
   });
   return tp.doc.output("blob");
 }
-/* Pintu masuk mode teks: dipakai otomatis saat render gambar halaman
-   diblokir sandbox, atau saat html2canvas nggak tersedia. */
+/* Pintu masuk mode teks: CADANGAN TERAKHIR — hanya dipanggil setelah
+   kedua mode visual (modern-screenshot lalu html2canvas) gagal total.
+   Hasilnya selalu disertai peringatan mencolok (status "warn", tampil
+   di atas tombol unduh) supaya pengguna nggak kaget lagi seperti di
+   v2.1, saat surat resmi hasilnya diam-diam jadi teks datar. */
 function officeTextFallback(f, isDocx){
-  setStatus("Tampilan ini memblokir render gambar halaman (itulah penyebab error “Blocked a frame … cross-origin” tadi) — beralih ke mode teks: PDF disusun langsung dari teks & tabel dokumennya, tanpa gambar dan dengan layout yang disederhanakan…","");
+  setStatus("⚠️ Mode visual gagal di kedua penangkap halaman — beralih ke MODE TEKS DARURAT (cadangan terakhir): PDF disusun langsung dari teks & tabel dokumennya saja. Hasilnya TANPA layout asli dan TANPA gambar — kop surat, logo, dan susunan halamannya hilang. Tunggu sampai selesai, lalu baca peringatannya sebelum mengunduh…","warn");
   var libs=[loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","__jspdfScriptP")];
   if(!isDocx) libs.push(loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","__xlsxScriptP"));
   return Promise.all(libs).then(function(){
@@ -2790,7 +2862,7 @@ function officeTextFallback(f, isDocx){
     if(!window.XLSX) throw new Error("Library pembaca Excel (SheetJS) gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
     return officeTextPdfXlsx(buf);
   }).then(function(pdfBlob){
-    setStatus("Selesai (mode teks)! Dokumen Office berhasil diubah jadi PDF dari teks & tabelnya — teksnya asli dan bisa diseleksi. Gambar di dalam dokumen dan layout persisnya nggak ikut di mode ini; buat hasil yang setia ke tampilan asli (dan buat PowerPoint), pakai Stirling-PDF di laptop lu.","ok");
+    setStatus("⚠️ PERINGATAN — INI HASIL MODE TEKS DARURAT, BUKAN HASIL VISUAL: PDF di bawah ini cuma berisi teks & tabel yang disederhanakan. Layout aslinya HILANG — kop surat, logo, gambar, spasi, dan susunan halaman nggak ikut — jadi jangan pakai file ini buat surat resmi. Mode visual gagal di kedua penangkap halaman, makanya jalan terakhir ini yang dipakai. Buat hasil yang setia ke tampilan asli, coba buka aplikasi ini di tab browser biasa, atau pakai Stirling-PDF di laptop lu (mesin LibreOffice).","warn");
     return [blobUrl(pdfBlob, baseName(f.name)+".pdf")];
   });
 }
@@ -2802,15 +2874,21 @@ var processors = {
     var isDocx=lower.endsWith(".docx"), isXlsx=lower.endsWith(".xlsx");
     if(!isDocx && !isXlsx) return Promise.reject(new Error("Format file ini nggak didukung tool Office ke PDF — pakai file Word (.docx) atau Excel (.xlsx). PowerPoint (.pptx) nggak didukung versi browser; pakai Stirling-PDF di laptop lu buat PPT."));
     setStatus("Memuat library renderer Office — diunduh sekali dari internet, sesudah itu tersimpan di cache browser…","");
+    /* Penangkap visual dimuat longgar (gagal muat ≠ gagal total): urutan
+       tangkapnya modern-screenshot → html2canvas → mode teks darurat,
+       diputuskan di captureVisual dan penanganan error di bawah. */
+    var captureLibs=Promise.all([
+      loadScriptOnce(MODERN_SCREENSHOT_SRC,"__msShotScriptP").catch(function(){ return null; }),
+      loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","__h2cScriptP").catch(function(){ return null; })
+    ]);
     var libs=[
-      loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","__h2cScriptP"),
+      captureLibs,
       loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","__jspdfScriptP")
     ];
     if(isDocx) libs.push(loadScriptOnce("https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js","__docxPrevScriptP"));
     if(isXlsx) libs.push(loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","__xlsxScriptP"));
     return Promise.all(libs).then(function(){
       if(!window.jspdf || !window.jspdf.jsPDF) throw new Error("Library pembuat PDF (jsPDF) gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
-      if(!window.html2canvas) return officeTextFallback(f, isDocx);
       var host=document.createElement("div");
       host.className="office-host";
       document.body.appendChild(host);
@@ -2849,17 +2927,18 @@ var processors = {
       }
       return renderP.then(function(pdfBlob){
         cleanup();
-        setStatus("Selesai! Dokumen Office berhasil diubah jadi PDF — unduh di bawah. Ingat: ini render versi browser buat dokumen sederhana dan teksnya menyatu dengan gambar halaman. Buat dokumen rumit / PowerPoint, pakai Stirling-PDF di laptop lu.","ok");
+        setStatus("Selesai! Dokumen Office berhasil diubah jadi PDF mode visual — kop surat, gambar, tabel, dan layoutnya ikut seperti tampilan dokumen (teksnya menyatu dengan gambar halaman). Buat dokumen yang layout-nya sangat rumit / PowerPoint, hasil paling setia tetap Stirling-PDF di laptop lu.","ok");
         return [blobUrl(pdfBlob, baseName(f.name)+".pdf")];
       }).catch(function(e){
         cleanup();
-        /* Sandbox memblokir iframe html2canvas → jangan menyerah: susun
-           ulang PDF-nya lewat mode teks yang nggak butuh iframe sama sekali. */
-        if(isFrameBlockedError(e)) return officeTextFallback(f, isDocx);
+        /* Kedua penangkap visual gagal total (atau error iframe lama dari
+           html2canvas) → cadangan terakhir: mode teks, yang hasilnya
+           selalu disertai peringatan besar di atas tombol unduh. */
+        if(e && (e.visualFailed || isFrameBlockedError(e))) return officeTextFallback(f, isDocx);
         throw e;
       });
     }).catch(function(e){
-      if(isFrameBlockedError(e)) return officeTextFallback(f, isDocx);
+      if(e && (e.visualFailed || isFrameBlockedError(e))) return officeTextFallback(f, isDocx);
       throw e;
     });
   },
