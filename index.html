@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>PDF Converter v2.0</title>
+<title>PDF Converter v2.1</title>
 <script>
 !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -253,7 +253,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
 <body>
 <div class="wrap">
   <section class="hero">
-    <p class="app-line">PDF Converter <span class="ver">v2.0</span></p>
+    <p class="app-line">PDF Converter <span class="ver">v2.1</span></p>
     <h1>Urus PDF lu, <em>tanpa upload</em> ke mana-mana.</h1>
     <p>Dashboard 31 tool berkategori ala Stirling — tinggal cari tool-nya di kotak pencarian di bawah. Gabung, pisah, putar, susun ulang, pangkas &amp; resize halaman, tambah halaman kosong, konversi Office (Word/Excel ke PDF, PDF ke Word &amp; PDF ke Teks), ekstrak gambar &amp; tabel, kompres PDF &amp; gambar (bisa batch), hapus background &amp; bikin pas foto, perjelas gambar, nomor halaman, watermark &amp; tanda tangan, ratakan formulir, pisah PDF massal per nama/NIM, OCR scan ke teks, sensor data pribadi, Excel samaran, gabung berkas per NIM, plus rangkum &amp; terjemahan dasar — semua diproses langsung di browser perangkat lu. Tab ditutup, file hilang dari memori. Selesai.</p>
     <div class="badges">
@@ -303,9 +303,15 @@ footer{margin-top:36px;color:var(--muted);font-size:13.5px;text-align:center}
       <span class="credit-label">Dibuat oleh</span>
       <span class="credit-brand">Yoms<span>.</span>corp</span>
     </div>
-    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.0</button>
+    <button class="btn btn-ghost changelog-btn" id="changelogBtn" aria-expanded="false" aria-controls="changelog">📋 Catatan Pembaruan — PDF Converter v2.1</button>
     <div class="changelog" id="changelog" hidden>
       <h3>Catatan Pembaruan</h3>
+      <div class="cl-entry">
+        <p class="cl-head"><b>v2.1</b> — 28 November 2026</p>
+        <ul>
+          <li><strong>Perbaikan Office ke PDF di tampilan tertanam:</strong> sebelumnya tool ini gagal dengan error "Blocked a frame … cross-origin frame" saat dibuka dari pratinjau di dalam aplikasi Muse atau dari file offline, karena library pemotret halamannya (html2canvas) memakai iframe yang diblokir browser di tampilan seperti itu. Sekarang tool ini otomatis beralih ke <strong>mode teks</strong> di tampilan tersebut: PDF disusun langsung dari teks &amp; tabel dokumen (teksnya asli, bisa diseleksi) — tanpa gambar dan dengan layout yang disederhanakan. Di tab browser biasa, render gambar halaman seperti sebelumnya tetap dipakai.</li>
+        </ul>
+      </div>
       <div class="cl-entry">
         <p class="cl-head"><b>v2.0</b> — 28 November 2026</p>
         <ul>
@@ -412,7 +418,7 @@ var TOOLS = [
  {id:"pdftable", icon:"🧾", name:"Ekstrak Tabel PDF", sub:"Tabel PDF → Excel/CSV", accept:".pdf", multi:false, desc:"Tarik tabel dari PDF digital jadi data yang bisa diolah: lapisan teks PDF dibaca beserta posisinya, item teks dikelompokkan jadi baris menurut koordinatnya, kolom dideteksi dari kelompok posisi horizontalnya, lalu disusun jadi satu grid gabungan semua halaman. Hasilnya tampil sebagai pratinjau dan bisa diunduh sebagai CSV atau XLSX asli (memakai penulis XLSX yang sama dengan tool Excel Samaran — angka panjang aman sebagai teks).", hint:"1 file PDF digital (ada lapisan teks)", note:"📌 Jujur aja: tool ini cuma buat PDF digital berlapisan teks dengan kolom yang rapi. PDF hasil scan nggak punya lapisan teks — jalankan dulu lewat tool OCR. Layout yang rumit (sel gabungan, kolom bertumpuk) hasilnya nggak akan sempurna; tetap cek pratinjaunya."},
  {id:"mergegroup", icon:"🗃️", name:"Gabung Berkas per NIM", sub:"Kelompokkan dari nama file", accept:".pdf,.jpg,.jpeg,.png,.webp", multi:true, desc:"Kebalikan dari Pisah per Nama/NIM: berkas pendaftaran yang berserakan per jenis (KTP, KK, ijazah sebagai file terpisah) dikelompokkan otomatis berdasarkan kunci di nama file-nya — mode defaultnya rangkaian angka pertama (≥5 digit, biasanya NIM), mode alternatifnya teks sebelum _ atau - pertama — lalu tiap kelompok digabung jadi satu PDF bernama KUNCI_gabungan.pdf. File gambar (JPG/PNG/WebP) otomatis diubah jadi halaman PDF. Semua hasil dibungkus satu ZIP.", hint:"PDF / JPG / PNG / WebP • bisa banyak file", note:"💡 Cek pratinjau pengelompokannya dulu sebelum memproses: file yang nama filenya nggak mengandung kunci akan ditandai dan dilewati, bukan nekat digabung ke kelompok yang salah. Urutan file di dalam kelompok mengikuti urutan nama file."},
  {id:"resizepage", icon:"📐", name:"Resize Halaman PDF", sub:"Ubah ukuran kertas F4/A4/Legal", accept:".pdf", multi:false, desc:"Ubah ukuran kertas semua halaman PDF: ke A4, F4/Folio, Legal, Letter, A5, atau ukuran kustom dalam mm. Mode Pas menyesuaikan isi secara proporsional dan menaruhnya di tengah (sisa ruang jadi margin); mode Regangkan memenuhi halaman penuh. Ukuran halaman sebelum → sesudah ditampilkan dalam mm.", hint:"1 file PDF", note:"📐 Beda sama kompres: ini mengubah ukuran kertasnya, bukan ukuran file-nya. Isi halaman ditempel sebagai halaman tertanam yang diskalakan (embedPage) — lapisan teks & vektor TETAP utuh dan bisa diseleksi, bukan dirender jadi gambar."},
- {id:"office2pdf", icon:"📄", name:"Office ke PDF", sub:"Word / Excel jadi PDF", accept:".docx,.xlsx", multi:false, desc:"Ubah dokumen Word (.docx) atau Excel (.xlsx) jadi PDF langsung di browser: dokumennya dirender ulang lalu disusun jadi halaman PDF. Paling pas buat dokumen sederhana — surat, laporan teks, tabel biasa.", hint:"1 file .docx atau .xlsx", note:"⚠️ Jujur aja: hasil tool ini cocok buat dokumen sederhana — teks di PDF hasil menyatu dengan gambar halaman (nggak bisa diseleksi), dan dokumen rumit (kop surat dengan logo melayang, tabel bersarang, text box) hasilnya bisa meleset. Buat yang rumit — dan buat PowerPoint — pakai Stirling-PDF di laptop lu: mesin LibreOffice-nya jauh lebih setia ke layout asli. Tool ini mengunduh library renderer-nya sekali dari internet saat pertama kali dipakai; sesudah itu tersimpan di cache browser."},
+ {id:"office2pdf", icon:"📄", name:"Office ke PDF", sub:"Word / Excel jadi PDF", accept:".docx,.xlsx", multi:false, desc:"Ubah dokumen Word (.docx) atau Excel (.xlsx) jadi PDF langsung di browser: dokumennya dirender ulang lalu disusun jadi halaman PDF. Paling pas buat dokumen sederhana — surat, laporan teks, tabel biasa.", hint:"1 file .docx atau .xlsx", note:"⚠️ Jujur aja: hasil tool ini cocok buat dokumen sederhana — teks di PDF hasil menyatu dengan gambar halaman (nggak bisa diseleksi), dan dokumen rumit (kop surat dengan logo melayang, tabel bersarang, text box) hasilnya bisa meleset. Buat yang rumit — dan buat PowerPoint — pakai Stirling-PDF di laptop lu: mesin LibreOffice-nya jauh lebih setia ke layout asli. Tool ini mengunduh library renderer-nya sekali dari internet saat pertama kali dipakai; sesudah itu tersimpan di cache browser. Kalau dibuka dari tampilan yang memblokir render gambar halaman (misalnya pratinjau di dalam aplikasi Muse atau file offline), tool ini otomatis beralih ke mode teks: PDF disusun dari teks & tabel dokumennya saja — tanpa gambar, layout disederhanakan — supaya tetap jalan."},
  {id:"pdf2word", icon:"📝", name:"PDF ke Word", sub:"PDF jadi .docx bisa diedit", accept:".pdf", multi:false, desc:"Tarik teks beserta posisinya dari PDF, lalu susun ulang jadi dokumen Word (.docx) asli yang bisa diedit: teks dikelompokkan jadi baris dari posisi vertikalnya, paragraf dipisah dari jarak antarbaris, dan tiap halaman PDF jadi halaman baru di Word (ada page break di antaranya).", hint:"1 file PDF", note:"📌 Yang dipulihkan di sini isinya — teks dalam urutan baca — bukan layout persisnya: kolom, tabel, dan posisi persis titik nggak ikut. PDF hasil scan nggak punya lapisan teks, jadi jalankan dulu lewat tool OCR — Scan ke Teks."},
  {id:"pdf2text", icon:"🔡", name:"PDF ke Teks", sub:"Ekstrak teks jadi .txt", accept:".pdf", multi:false, desc:"Ambil seluruh lapisan teks dari PDF dan susun jadi file teks (.txt) dengan penanda halaman yang jelas (--- Halaman 2 ---, dst.). Hasilnya tampil di kotak yang bisa diedit dulu sebelum diunduh atau disalin.", hint:"1 file PDF"},
  {id:"pagesel", icon:"🎯", name:"Hapus & Ekstrak Halaman", sub:"Pilih halaman: simpan / buang", accept:".pdf", multi:false, desc:"Pilih halaman pakai rentang — misalnya 1-3, 5, 8-10 — lalu tentukan modenya: simpan hanya halaman itu jadi PDF baru, atau hapus halaman itu dan simpan sisanya. Jumlah halaman PDF ditampilkan begitu file dipilih.", hint:"1 file PDF"},
@@ -2572,6 +2578,223 @@ function blocksToPdf(blocks){
   });
 }
 
+/* ---------- Mode teks Office ke PDF (cadangan anti-sandbox) ----------
+   html2canvas memotret hasil render lewat iframe tersembunyi. Di tampilan
+   yang disandbox browser (origin "null" — misalnya pratinjau di dalam
+   aplikasi Muse atau file offline), akses ke iframe itu diblokir dan
+   prosesnya mati dengan error "Blocked a frame ... cross-origin frame".
+   Mode teks ini menyusun PDF langsung dari isi dokumen memakai jsPDF —
+   tanpa iframe dan tanpa canvas — jadi tetap jalan di tampilan apa pun.
+   Konsekuensinya: yang disusun teks & tabel dasarnya saja; gambar di dalam
+   dokumen dan layout persisnya nggak ikut. */
+function isFrameBlockedError(e){
+  var m=(e && e.message) ? String(e.message) : String(e||"");
+  return /cross-origin|Blocked a frame|named property/i.test(m);
+}
+/* Mesin susun teks sederhana di atas jsPDF: A4 portrait, margin 18mm. */
+function TextSheetPdf(){
+  var jsPDF=window.jspdf.jsPDF;
+  this.doc=new jsPDF({unit:"mm", format:"a4", orientation:"portrait"});
+  this.margin=18; this.topY=18; this.bottomY=297-18; this.y=this.topY;
+  this.width=210-2*this.margin;
+}
+TextSheetPdf.prototype.newPage=function(){ this.doc.addPage("a4","portrait"); this.y=this.topY; };
+TextSheetPdf.prototype.ensure=function(h){ if(this.y+h>this.bottomY) this.newPage(); };
+TextSheetPdf.prototype.gap=function(mm){ this.y+=mm; if(this.y>this.bottomY) this.newPage(); };
+/* Tulis satu paragraf; "\n" di dalam teks = ganti baris paksa. */
+TextSheetPdf.prototype.para=function(text, opt){
+  opt=opt||{};
+  var size=opt.size||11, lh=size*0.3528*(opt.lh||1.4);
+  var style=(opt.bold&&opt.italic)?"bolditalic":opt.bold?"bold":opt.italic?"italic":"normal";
+  this.doc.setFont("helvetica", style); this.doc.setFontSize(size);
+  var align=opt.align||"left";
+  var self=this;
+  String(text).split("\n").forEach(function(seg){
+    var lines=self.doc.splitTextToSize(seg||" ", self.width);
+    lines.forEach(function(ln){
+      self.ensure(lh);
+      var x=self.margin;
+      if(align==="center") x=self.margin+self.width/2;
+      else if(align==="right") x=self.margin+self.width;
+      self.doc.text(ln, x, self.y+size*0.3528, {align:(align==="justify"?"justify":align), maxWidth:self.width});
+      self.y+=lh;
+    });
+  });
+  this.gap(opt.after!=null?opt.after:2.2);
+};
+/* Gambar grid tabel: rows = array baris (array string), widths = lebar kolom
+   dalam mm. Teks sel dibungkus otomatis; baris pindah halaman utuh per baris. */
+TextSheetPdf.prototype.grid=function(rows, widths, opt){
+  opt=opt||{};
+  var size=opt.size||10, lh=size*0.3528*1.3, pad=1.6;
+  var total=widths.reduce(function(a,b){ return a+b; },0);
+  var scale=total>this.width ? this.width/total : 1;
+  widths=widths.map(function(w){ return w*scale; });
+  this.doc.setFontSize(size);
+  var self=this;
+  rows.forEach(function(row, ri){
+    self.doc.setFont("helvetica", (opt.headerFirst && ri===0)?"bold":"normal");
+    var cells=row.map(function(cell, ci){
+      return self.doc.splitTextToSize(String(cell==null?"":cell), Math.max(8, widths[ci]-2*pad));
+    });
+    var maxLines=Math.max.apply(null, cells.map(function(c){ return c.length; }));
+    var rowH=maxLines*lh+2*pad;
+    if(rowH>self.bottomY-self.topY){ /* baris raksasa: tulis mengalir tanpa kotak */
+      cells.forEach(function(lines){
+        lines.forEach(function(ln){ self.ensure(lh); self.doc.text(ln, self.margin+pad, self.y+size*0.3528); self.y+=lh; });
+      });
+      self.gap(1.5); return;
+    }
+    self.ensure(rowH);
+    var x=self.margin, y0=self.y;
+    self.doc.setDrawColor(150); self.doc.setLineWidth(0.2);
+    cells.forEach(function(lines, ci){
+      self.doc.rect(x, y0, widths[ci], rowH);
+      lines.forEach(function(ln, li){ self.doc.text(ln, x+pad, y0+pad+size*0.3528+li*lh); });
+      x+=widths[ci];
+    });
+    self.y=y0+rowH;
+  });
+  this.gap(opt.after!=null?opt.after:3);
+};
+/* Helper baca XML OOXML (dokumen .docx dibuka sebagai zip oleh JSZip). */
+function xmlFirst(node, tag){ var l=node ? node.getElementsByTagName(tag) : null; return (l && l.length) ? l[0] : null; }
+function xmlDirect(node, tag){
+  var out=[]; if(!node) return out;
+  Array.prototype.slice.call(node.childNodes).forEach(function(c){ if(c.nodeType===1 && c.tagName===tag) out.push(c); });
+  return out;
+}
+function xmlAttr(el, name){ return el ? (el.getAttribute(name)||"") : ""; }
+function docxParaInfo(p){
+  var pPr=xmlFirst(p, "w:pPr");
+  var style=pPr ? xmlAttr(xmlFirst(pPr, "w:pStyle"), "w:val") : "";
+  var jc=pPr ? xmlAttr(xmlFirst(pPr, "w:jc"), "w:val") : "";
+  var align= jc==="center" ? "center" : jc==="right" ? "right" : (jc==="both"||jc==="distribute") ? "justify" : "left";
+  var runs=[], pageBreak=false;
+  var runEls=p.getElementsByTagName("w:r");
+  Array.prototype.slice.call(runEls).forEach(function(r){
+    var rPr=xmlFirst(r, "w:rPr");
+    var bold=false, italic=false, size=null;
+    if(rPr){
+      var bEl=xmlFirst(rPr, "w:b");
+      if(bEl){ var bv=bEl.getAttribute("w:val"); bold=!(bv==="false"||bv==="0"||bv==="off"); }
+      italic=!!xmlFirst(rPr, "w:i");
+      var szv=xmlAttr(xmlFirst(rPr, "w:sz"), "w:val");
+      if(szv) size=parseFloat(szv)/2;
+    }
+    var text="";
+    Array.prototype.slice.call(r.childNodes).forEach(function(cn){
+      if(cn.tagName==="w:t") text+=cn.textContent;
+      else if(cn.tagName==="w:tab") text+="  ";
+      else if(cn.tagName==="w:br"){ if(cn.getAttribute("w:type")==="page") pageBreak=true; else text+="\n"; }
+      else if(cn.tagName==="w:cr") text+="\n";
+    });
+    if(text) runs.push({text:text, bold:bold, italic:italic, size:size});
+  });
+  return {runs:runs, align:align, style:style, pageBreak:pageBreak};
+}
+function docxCellText(tc){
+  return xmlDirect(tc, "w:p").map(function(p){
+    return docxParaInfo(p).runs.map(function(r){ return r.text; }).join("");
+  }).join("\n");
+}
+function officeTextPdfDocx(buf){
+  return JSZip.loadAsync(buf).then(function(zip){
+    var docFile=zip.file("word/document.xml");
+    if(!docFile) throw new Error("word/document.xml nggak ketemu di dalam file ini — filenya mungkin rusak atau bukan dokumen Word (.docx) asli.");
+    return docFile.async("string");
+  }).then(function(xml){
+    var dom=new DOMParser().parseFromString(xml, "text/xml");
+    var body=xmlFirst(dom, "w:body");
+    if(!body) throw new Error("Isi dokumen Word ini nggak bisa dibaca.");
+    var tp=new TextSheetPdf(), any=false;
+    Array.prototype.slice.call(body.childNodes).forEach(function(node){
+      if(node.nodeType!==1) return;
+      if(node.tagName==="w:p"){
+        var info=docxParaInfo(node);
+        var text=info.runs.map(function(r){ return r.text; }).join("").replace(/[ \t]+\n/g, "\n").trim();
+        if(info.pageBreak && tp.y>tp.topY) tp.newPage();
+        if(!text) { if(info.pageBreak) any=true; return; }
+        any=true;
+        var st=info.style||"", f=info.runs.filter(function(r){ return r.text.trim(); })[0]||{};
+        var size=11, bold=!!f.bold, italic=!!f.italic, after=2.2;
+        if(f.size) size=f.size;
+        if(st==="Title"){ size=24; bold=true; if(info.align==="left") info.align="center"; after=5; }
+        else if(st==="Heading1"){ size=16; bold=true; after=3.5; }
+        else if(st==="Heading2"){ size=14; bold=true; after=3; }
+        else if(st==="Heading3"){ size=12.5; bold=true; after=3; }
+        else if(st==="Heading4"){ size=11.5; bold=true; }
+        else if(st==="Quote"){ italic=true; }
+        tp.para(text, {size:size, bold:bold, italic:italic, align:info.align, after:after});
+      } else if(node.tagName==="w:tbl"){
+        any=true;
+        var rows=[], widths=null;
+        var grid=xmlFirst(node, "w:tblGrid");
+        if(grid){
+          var cols=xmlDirect(grid, "w:gridCol").map(function(c){ return parseFloat(xmlAttr(c, "w:w"))||0; });
+          if(cols.length && cols.every(function(v){ return v>0; })) widths=cols.map(function(v){ return v*25.4/1440; });
+        }
+        var trs=xmlDirect(node, "w:tr");
+        trs.forEach(function(tr){
+          rows.push(xmlDirect(tr, "w:tc").map(docxCellText));
+        });
+        if(rows.length){
+          var ncols=Math.max.apply(null, rows.map(function(r){ return r.length; }));
+          rows.forEach(function(r){ while(r.length<ncols) r.push(""); });
+          if(!widths || widths.length!==ncols) widths=rows[0].map(function(){ return tp.width/ncols; });
+          var firstTrPr=xmlFirst(trs[0], "w:trPr");
+          tp.grid(rows, widths, {size:10, headerFirst:!!(firstTrPr && xmlFirst(firstTrPr, "w:tblHeader"))});
+        }
+      }
+    });
+    if(!any) throw new Error("Nggak ada teks yang bisa diambil dari dokumen ini buat mode teks — dokumennya mungkin cuma berisi gambar. Pakai Stirling-PDF di laptop lu buat file kayak gini.");
+    return tp.doc.output("blob");
+  });
+}
+function officeTextPdfXlsx(buf){
+  var wb=window.XLSX.read(buf, {type:"array"});
+  if(!wb.SheetNames.length) throw new Error("Workbook ini nggak punya sheet sama sekali.");
+  var tp=new TextSheetPdf();
+  wb.SheetNames.forEach(function(sn, si){
+    if(si>0) tp.newPage();
+    tp.para(sn, {size:14, bold:true, after:3});
+    var rows=window.XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, defval:"", raw:false});
+    while(rows.length && rows[rows.length-1].every(function(c){ return String(c).trim()===""; })) rows.pop();
+    if(!rows.length){ tp.para("(sheet kosong)", {size:10, italic:true}); return; }
+    var ncols=Math.max.apply(null, rows.map(function(r){ return r.length; }));
+    rows.forEach(function(r){ while(r.length<ncols) r.push(""); });
+    var widths=[];
+    for(var ci=0; ci<ncols; ci++){
+      var mx=4;
+      rows.forEach(function(r){ mx=Math.max(mx, String(r[ci]==null?"":r[ci]).length); });
+      widths.push(Math.min(58, Math.max(14, mx*1.95)));
+    }
+    tp.grid(rows.map(function(r){ return r.map(function(c){ return String(c==null?"":c); }); }), widths, {size:9.5, headerFirst:true});
+  });
+  return tp.doc.output("blob");
+}
+/* Pintu masuk mode teks: dipakai otomatis saat render gambar halaman
+   diblokir sandbox, atau saat html2canvas nggak tersedia. */
+function officeTextFallback(f, isDocx){
+  setStatus("Tampilan ini memblokir render gambar halaman (itulah penyebab error “Blocked a frame … cross-origin” tadi) — beralih ke mode teks: PDF disusun langsung dari teks & tabel dokumennya, tanpa gambar dan dengan layout yang disederhanakan…","");
+  var libs=[loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","__jspdfScriptP")];
+  if(!isDocx) libs.push(loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","__xlsxScriptP"));
+  return Promise.all(libs).then(function(){
+    if(!window.jspdf || !window.jspdf.jsPDF) throw new Error("Library pembuat PDF (jsPDF) gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
+    return readBuf(f);
+  }).then(function(buf){
+    if(isDocx){
+      if(typeof JSZip==="undefined") throw new Error("Library JSZip belum termuat — muat ulang halamannya, lalu coba lagi.");
+      return officeTextPdfDocx(buf);
+    }
+    if(!window.XLSX) throw new Error("Library pembaca Excel (SheetJS) gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
+    return officeTextPdfXlsx(buf);
+  }).then(function(pdfBlob){
+    setStatus("Selesai (mode teks)! Dokumen Office berhasil diubah jadi PDF dari teks & tabelnya — teksnya asli dan bisa diseleksi. Gambar di dalam dokumen dan layout persisnya nggak ikut di mode ini; buat hasil yang setia ke tampilan asli (dan buat PowerPoint), pakai Stirling-PDF di laptop lu.","ok");
+    return [blobUrl(pdfBlob, baseName(f.name)+".pdf")];
+  });
+}
+
 var processors = {
   office2pdf: function(){
     var f=state.files[0];
@@ -2586,7 +2809,8 @@ var processors = {
     if(isDocx) libs.push(loadScriptOnce("https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js","__docxPrevScriptP"));
     if(isXlsx) libs.push(loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","__xlsxScriptP"));
     return Promise.all(libs).then(function(){
-      if(!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) throw new Error("Library renderer gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
+      if(!window.jspdf || !window.jspdf.jsPDF) throw new Error("Library pembuat PDF (jsPDF) gagal dimuat — cek koneksi internet lu, lalu coba lagi.");
+      if(!window.html2canvas) return officeTextFallback(f, isDocx);
       var host=document.createElement("div");
       host.className="office-host";
       document.body.appendChild(host);
@@ -2627,7 +2851,16 @@ var processors = {
         cleanup();
         setStatus("Selesai! Dokumen Office berhasil diubah jadi PDF — unduh di bawah. Ingat: ini render versi browser buat dokumen sederhana dan teksnya menyatu dengan gambar halaman. Buat dokumen rumit / PowerPoint, pakai Stirling-PDF di laptop lu.","ok");
         return [blobUrl(pdfBlob, baseName(f.name)+".pdf")];
-      }).catch(function(e){ cleanup(); throw e; });
+      }).catch(function(e){
+        cleanup();
+        /* Sandbox memblokir iframe html2canvas → jangan menyerah: susun
+           ulang PDF-nya lewat mode teks yang nggak butuh iframe sama sekali. */
+        if(isFrameBlockedError(e)) return officeTextFallback(f, isDocx);
+        throw e;
+      });
+    }).catch(function(e){
+      if(isFrameBlockedError(e)) return officeTextFallback(f, isDocx);
+      throw e;
     });
   },
   pdf2word: function(){
